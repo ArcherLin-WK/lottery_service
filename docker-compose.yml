@@ -1,0 +1,19 @@
+services:
+  lottery-redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  lottery-service:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:lottery_db
+      - SPRING_DATASOURCE_DRIVERCLASSNAME=org.h2.Driver
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_JPA_DATABASE-PLATFORM=org.hibernate.dialect.H2Dialect
+      - SPRING_DATA_REDIS_HOST=localhost
+    depends_on:
+      - lottery-redis
